@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Brawl Stars Universe</title>
+    <style>
+        body { 
+            background-color: #f0e68c; 
+            color: #222; 
+            font-family: 'Segoe UI', Arial, sans-serif; 
+            text-align: center; 
+            padding: 20px;
+            margin: 0;
+        }
+        h1 { color: #ff4500; text-shadow: 2px 2px 0px #000; font-size: 42px; }
+        h2 { color: #4b0082; margin-bottom: 20px; }
+        h3 { color: #ff4500; text-align: left; margin-top: 30px; border-bottom: 2px solid #ff4500; padding-bottom: 5px; }
+        p { font-size: 18px; line-height: 1.6; }
+
+        /* Навигационное меню */
+        nav {
+            margin: 30px 0;
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .tab-button {
+            background-color: #ff4500;
+            color: white;
+            border: 3px solid #000;
+            padding: 12px 20px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: bold;
+            border-radius: 12px;
+            transition: transform 0.2s, background-color 0.2s;
+        }
+
+        .tab-button:hover {
+            background-color: #cc3700;
+            transform: scale(1.05);
+        }
+
+        /* Контент разделов */
+        .tab-content {
+            display: none;
+            background: rgba(255, 255, 255, 0.9);
+            padding: 30px;
+            border-radius: 20px;
+            border: 3px solid #ff4500;
+            max-width: 900px;
+            margin: 0 auto;
+            box-shadow: 0 8px 16px rgba(0,0,0,0.2);
+        }
+
+        .active { display: block; }
+
+        ul { text-align: left; display: inline-block; font-size: 18px; width: 100%; box-sizing: border-box; }
+        li { margin-bottom: 8px; }
+
+        /* Сетка для карточек бойцов */
+        .brawlers-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
+            gap: 12px;
+            padding: 15px 0;
+        }
+
+        /* Стили карточки бойца */
+        .brawler-card {
+            background: #fff;
+            border: 3px solid #ccc;
+            border-radius: 12px;
+            padding: 8px;
+            text-align: center;
+            font-size: 14px;
+            font-weight: bold;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+        }
+
+        .brawler-card img {
+            width: 80px;
+            height: 80px;
+            object-fit: cover;
+            border-radius: 8px;
+            margin-bottom: 8px;
+            background-color: #e0e0e0; /* Серый фон, пока картинка не загрузилась */
+        }
+
+        /* Цветные рамки под редкости */
+        .rarity-initial { border-color: #808080; }
+        .rarity-rare { border-color: #4caf50; }
+        .rarity-super-rare { border-color: #2196f3; }
+        .rarity-epic { border-color: #9c27b0; }
+        .rarity-mythic { border-color: #e91e63; }
+        .rarity-legendary { border-color: #ffeb3b; }
+        
+        /* Кнопки скачивания */
+        .download-container {
+            margin-top: 20px;
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+        }
+        .download-link {
+            display: inline-block;
+            padding: 15px 25px;
+            background-color: #000;
+            color: #fff;
+            text-decoration: none;
+            border-radius: 10px;
+            font-weight: bold;
+            font-size: 16px;
+        }
+        .download-link:hover { background-color: #333; }
+
+        .footer { margin-top: 60px; font-weight: bold; color: #ff4500; border-top: 2px solid #ff4500; padding-top: 10px; }
+    </style>
+</head>
+<body>
+
+    <h1>🌟 Brawl Stars Universe 🌟</h1>
+
+    <nav>
+        <button class="tab-button" onclick="openTab('about')">О игре</button>
+        <button class="tab-button" onclick="openTab('modes')">Режимы</button>
+        <button class="tab-button" onclick="openTab('rarities')">Редкости</button>
+        <button class="tab-button" onclick="openTab('brawlers')">Все бойцы</button>
+        <button class="tab-button" onclick="openTab('requirements')">Требования</button>
+        <button class="tab-button" onclick="openTab('download')">Скачать</button>
+    </nav>
+
+    <div id="about" class="tab-content active">
+        <h2>О проекте</h2>
+        <p><b>Brawl Stars</b> — это популярная mobile-игра в жанре MOBA, где команды сражаются в коротких, но очень энергичных матчах. </p>
+        <p>Наш сайт создан для того, чтобы помочь игрокам разобраться в огромном количестве персонажей и тактик. Мы собираем только актуальную информацию напрямую от сообщества и разработчиков.</p>
+    </div>
+
+    <div id="modes" class="tab-content">
+        <h2>Игровые режимы</h2>
+        <p>Каждый режим требует своей стратегии и выбора подходящего героя:</p>
+        <ul>
+            <li>💎 <b>Захват кристаллов</b> — удерживайте 10 кристаллов до конца обратного отсчета.</li>
+            <li>🔥 <b>Горячая зона</b> — находитесь внутри зоны, чтобы набирать проценты захвата.</li>
+            <li>🌵 <b>Столкновение</b> — выживание в одиночку или вдвоем против всех.</li>
+            <li>⚽ <b>Броулбол</b> — забивайте голы, используя навыки своих персонажей.</li>
+            <li>🥊 <b>Нокаут</b> — победите вражескую команду в трех раундах без возрождения.</li>
+        </ul>
+    </div>
+
+    <div id="rarities" class="tab-content">
+        <h2>Редкости бойцов</h2>
+        <p>Все персонажи в Brawl Stars делятся на категории редкости. От редкости зависят уникальность механик бойца и сложность его получения:</p>
+        <ul>
+            <li>🐱 <b>Начальный</b> — выдается абсолютно каждому игроку на старте игры.</li>
+            <li>🟢 <b>Редкие</b> — простые в освоении персонажи, помогающие понять азы игры.</li>
+            <li>🔵 <b>Сверхредкие</b> — имеют более интересные свойства (например, рикошет снарядов).</li>
+            <li>🟣 <b>Эпические</b> — обширный класс героев со сложными суперспособностями.</li>
+            <li>🔴 <b>Мифические</b> — бойцы с нестандартными и оригинальными механиками.</li>
+            <li>🟡 <b>Легендарные</b> — самые редкие бойцы с уникальнейшими способностями (инвиз, телепорты).</li>
+        </ul>
+    </div>
+
+    <div id="brawlers" class="tab-content">
+        <h2>Полный список бойцов</h2>
+        <p>Ниже представлены все персонажи игры, распределенные по классам их редкости:</p>
+
+        <h3>Начальный боец (1)</h3>
+        <div class="brawlers-grid">
+            <div class="brawler-card rarity-initial"><img src="img/shelly.png" alt="Шелли"><div>Шелли</div></div>
+        </div>
+
+        <h3>Редкие бойцы (8)</h3>
+        <div class="brawlers-grid">
+            <div class="brawler-card rarity-rare"><img src="img/nita.png" alt="Нита"><div>Нита</div></div>
+            <div class="brawler-card rarity-rare"><img src="img/colt.png" alt="Кольт"><div>Кольт</div></div>
+            <div class="brawler-card rarity-rare"><img src="img/bull.png" alt="Булл"><div>Булл</div></div>
+            <div class="brawler-card rarity-rare"><img src="img/brock.png" alt="Брок"><div>Брок</div></div>
+            <div class="brawler-card rarity-rare"><img src="img/el_primo.png" alt="Эль Примо"><div>Эль Примо</div></div>
+            <div class="brawler-card rarity-rare"><img src="img/barley.png" alt="Барли"><div>Барли</div></div>
+            <div class="brawler-card rarity-rare"><img src="img/poco.png" alt="Поко"><div>Поко</div></div>
+            <div class="brawler-card rarity-rare"><img src="img/rosa.png" alt="Роза"><div>Роза</div></div>
+        </div>
+
+        <h3>Сверхредкие бойцы (10)</h3>
+        <div class="brawlers-grid">
+            <div class="brawler-card rarity-super-rare"><img src="img/jessie.png" alt="Джесси"><div>Джесси</div></div>
+            <div class="brawler-card rarity-super-rare"><img src="img/dynamike.png" alt="Динамайк"><div>Динамайк</div></div>
+            <div class="brawler-card rarity-super-rare"><img src="img/tick.png" alt="Тик"><div>Тик</div></div>
+            <div class="brawler-card rarity-super-rare"><img src="img/8bit.png" alt="8-Бит"><div>8-Бит</div></div>
+            <div class="brawler-card rarity-super-rare"><img src="img/rico.png" alt="Рико"><div>Рико</div></div>
+            <div class="brawler-card rarity-super-rare"><img src="img/darryl.png" alt="Дэррил"><div>Дэррил</div></div>
+            <div class="brawler-card rarity-super-rare"><img src="img/penny.png" alt="Пенни"><div>Пенни</div></div>
+            <div class="brawler-card rarity-super-rare"><img src="img/carl.png" alt="Карл"><div>Карл</div></div>
+            <div class="brawler-card rarity-super-rare"><img src="img/jacky.png" alt="Джеки"><div>Джеки</div></div>
+            <div class="brawler-card rarity-super-rare"><img src="img/gus.png" alt="Гас"><div>Гас</div></div>
+        </div>
+
+        <h3>Эпические бойцы (27)</h3>
+        <div class="brawlers-grid">
+            <div class="brawler-card rarity-epic"><img src="img/bo.png" alt="Бо"><div>Бо</div></div>
+            <div class="brawler-card rarity-epic"><img src="img/emz.png" alt="Эмз"><div>Эмз</div></div>
+            <div class="brawler-card rarity-epic"><img src="img/stu.png" alt="Сту"><div>Сту</div></div>
+            <div class="brawler-card rarity-epic"><img src="img/piper.png" alt="Пайпер"><div>Пайпер</div></div>
+            <div class="brawler-card rarity-epic"><img src="img/pam.png" alt="Пэм"><div>Пэм</div></div>
+            <div class="brawler-card rarity-epic"><img src="img/frank.png" alt="Фрэнк"><div>Фрэнк</div></div>
+            <div class="brawler-card rarity-epic"><img src="img/bibi.png" alt="Биби"><div>Биби</div></div>
+            <div class="brawler-card rarity-epic"><img src="img/bea.png" alt="Беа"><div>Беа</div></div>
+            <div class="brawler-card rarity-epic"><img src="img/nani.png" alt=" Нани"><div>Нани</div></div>
+            <div class="brawler-card rarity-epic"><img src="img/edgar.png" alt="Эдгар"><div>Эдгар</div></div>
+            <div class="brawler-card rarity-epic"><img src="img/griff.png" alt="Грифф"><div>Грифф</div></div>
+            <div class="brawler-card rarity-epic"><img src="img/grom.png" alt="Гром"><div>Гром</div></div>
+            <div class="brawler-card rarity-epic"><img src="img/bonnie.png" alt="Бонни"><div>Бонни</div></div>
+            <div class="brawler-card rarity-epic"><img src="img/gale.png" alt="Гейл"><div>Гейл</div></div>
+            <div class="brawler-card rarity-epic"><img src="img/colette.png" alt="Колетт"><div>Колетт</div></div>
+            <div class="brawler-card rarity-epic"><img src="img/lou.png" alt="Лу"><div>Лу</div></div>
+            <div class="brawler-card rarity-epic"><img src="img/belle.png" alt="Белль"><div>Белль</div></div>
+            <div class="brawler-card rarity-epic"><img src="img/ash.png" alt="Эш"><div>Эш</div></div>
+            <div class="brawler-card rarity-epic"><img src="img/lola.png" alt="Лола"><div>Лола</div></div>
+            <div class="brawler-card rarity-epic"><img src="img/sam.png" alt="Сэм"><div>Сэм</div></div>
+            <div class="brawler-card rarity-epic"><img src="img/mandy.png" alt="Мэнди"><div>Мэнди</div></div>
+            <div class="brawler-card rarity-epic"><img src="img/maisie.png" alt="Мэйси"><div>Мэйси</div></div>
+            <div class="brawler-card rarity-epic"><img src="img/hank.png" alt="Хэнк"><div>Хэнк</div></div>
+            <div class="brawler-card rarity-epic"><img src="img/pearl.png" alt="Пёрл"><div>Пёрл</div></div>
+            <div class="brawler-card rarity-epic"><img src="img/larry_lori.png" alt="Ларри и Лори"><div>Ларри и Лори</div></div>
+            <div class="brawler-card rarity-epic"><img src="img/angelo.png" alt="Анджело"><div>Анджело</div></div>
+            <div class="brawler-card rarity-epic"><img src="img/berry.png" alt="Берри"><div>Берри</div></div>
+        </div>
+
+        <h3>Мифические бойцы (23)</h3>
+        <div class="brawlers-grid">
+            <div class="brawler-card rarity-mythic"><img src="img/mortis.png" alt="Мортис"><div>Мортис</div></div>
+            <div class="brawler-card rarity-mythic"><img src="img/tara.png" alt="Тара"><div>Тара</div></div>
+            <div class="brawler-card rarity-mythic"><img src="img/gene.png" alt="Джин"><div>Джин</div></div>
+            <div class="brawler-card rarity-mythic"><img src="img/max.png" alt="Макс"><div>Макс</div></div>
+            <div class="brawler-card rarity-mythic"><img src="img/mr_p.png" alt="Мистер П."><div>Мистер П.</div></div>
+            <div class="brawler-card rarity-mythic"><img src="img/sprout.png" alt="Спраут"><div>Спраут</div></div>
+            <div class="brawler-card rarity-mythic"><img src="img/byron.png" alt="Байрон"><div>Байрон</div></div>
+            <div class="brawler-card rarity-mythic"><img src="img/squeak.png" alt="Скуик"><div>Скуик</div></div>
+            <div class="brawler-card rarity-mythic"><img src="img/fang.png" alt="Фэнг"><div>Фэнг</div></div>
+            <div class="brawler-card rarity-mythic"><img src="img/eve.png" alt="Ева"><div>Ева</div></div>
+            <div class="brawler-card rarity-mythic"><img src="img/janet.png" alt="Джанет"><div>Джанет</div></div>
+            <div class="brawler-card rarity-mythic"><img src="img/otis.png" alt="Отис"><div>Отис</div></div>
+            <div class="brawler-card rarity-mythic"><img src="img/buster.png" alt="Бастер"><div>Бастер</div></div>
+            <div class="brawler-card rarity-mythic"><img src="img/gray.png" alt="Грей"><div>Грей</div></div>
+            <div class="brawler-card rarity-mythic"><img src="img/rt.png" alt="Р-Т"><div>Р-Т</div></div>
+            <div class="brawler-card rarity-mythic"><img src="img/willow.png" alt="Уиллоу"><div>Уиллоу</div></div>
+            <div class="brawler-card rarity-mythic"><img src="img/doug.png" alt="Даг"><div>Даг</div></div>
+            <div class="brawler-card rarity-mythic"><img src="img/chuck.png" alt="Чак"><div>Чак</div></div>
+            <div class="brawler-card rarity-mythic"><img src="img/mico.png" alt="Мико"><div>Мико</div></div>
+            <div class="brawler-card rarity-mythic"><img src="img/melodie.png" alt="Мелоди"><div>Мелоди</div></div>
+            <div class="brawler-card rarity-mythic"><img src="img/lily.png" alt="Лили"><div>Лили</div></div>
+            <div class="brawler-card rarity-mythic"><img src="img/clancy.png" alt="Клэнси"><div>Клэнси</div></div>
+            <div class="brawler-card rarity-mythic"><img src="img/mo.png" alt="Мо"><div>Мо</div></div>
+        </div>
+
+       <h3>Легендарные бойцы (15)</h3>
+        <div class="brawlers-grid">
+            <div class="brawler-card rarity-legendary"><img src="img/spike.png" alt="Спайк"><div>Спайк</div></div>
+            <div class="brawler-card rarity-legendary"><img src="img/crow.png" alt="Ворон"><div>Ворон</div></div>
+            <div class="brawler-card rarity-legendary"><img src="img/leon.png" alt="Леон"><div>Леон</div></div>
+            <div class="brawler-card rarity-legendary"><img src="img/sandy.png" alt="Сэнди"><div>Сэнди</div></div>
+            <div class="brawler-card rarity-legendary"><img src="img/amber.png" alt="Амбер"><div>Амбер</div></div>
+            <div class="brawler-card rarity-legendary"><img src="img/meg.png" alt="Мэг"><div>Мэг</div></div>
+            <div class="brawler-card rarity-legendary"><img src="img/surge.png" alt="Вольт"><div>Вольт</div></div>
+            <div class="brawler-card rarity-legendary"><img src="img/chester.png" alt="Честер"><div>Честер</div></div>
+            <div class="brawler-card rarity-legendary"><img src="img/cordelius.png" alt="Корделиус"><div>Корделиус</div></div>
+            <div class="brawler-card rarity-legendary"><img src="img/kit.png" alt="Кит"><div>Кит</div></div>
+            <div class="brawler-card rarity-legendary"><img src="img/draco.png" alt="Драко"><div>Драко</div></div>
+            <div class="brawler-card rarity-legendary"><img src="img/kenji.png" alt="Кэндзи"><div>Кэндзи</div></div>
+            <div class="brawler-card rarity-legendary"><img src="img/juju.png" alt="Джуджу"><div>Джуджу</div></div>
+            <div class="brawler-card rarity-legendary"><img src="img/pierce.png" alt="Пирс"><div>Пирс</div></div>
+            <div class="brawler-card rarity-legendary"><img src="img/aurix.png" alt="Аурикс"><div>Аурикс (New)</div></div>
+        </div>   
+    </div>
+
+    <div id="requirements" class="tab-content">
+        <h2>Системные требования</h2>
+        <p>Для стабильной игры ваше устройство должно соответствовать следующим параметрам:</p>
+        <ul>
+            <li>📱 <b>Android:</b> Версия 7.0 и выше, минимум 2 ГБ оперативной памяти (RAM).</li>
+            <li>🍎 <b>iOS:</b> Версия 11.0 и выше (iPhone 6S и новее).</li>
+            <li>💾 <b>Память:</b> Минимум 2 ГБ свободного места на диске.</li>
+            <li>🌐 <b>Сеть:</b> Стабильное 4G/5G соединение или Wi-Fi.</li>
+        </ul>
+    </div>
+
+    <div id="download" class="tab-content">
+        <h2>Официальные ссылки</h2>
+        <p>Играйте только в официальные версии игры, чтобы сохранить свой аккаунт в безопасности:</p>
+        <div class="download-container">
+            <a href="https://apps.apple.com/app/brawl-stars/id1229016807" class="download-link" target="_blank">App Store (iOS)</a>
+            <a href="https://play.google.com/store/apps/details?id=com.supercell.brawlstars" class="download-link" target="_blank">Google Play (Android)</a>
+        </div>
+    </div>
+
+    <p class="footer">Brawl Stars Universe &copy; 2026.</p>
+
+    <script>
+        function openTab(tabName) {
+            var contents = document.getElementsByClassName("tab-content");
+            for (var i = 0; i < contents.length; i++) {
+                contents[i].classList.remove("active");
+            }
+            document.getElementById(tabName).classList.add("active");
+        }
+    </script>
+
+</body>
+</html>
